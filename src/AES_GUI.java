@@ -270,7 +270,7 @@ public class AES_GUI extends JFrame {
                         if (key == null) {
                             // Ask user to choose key manually
                             JFileChooser chooser = new JFileChooser();
-                            chooser.setDialogTitle("Select Key File (.key.txt)");
+                            chooser.setDialogTitle("Select Key File (_key.txt)");
                             int r = chooser.showOpenDialog(AES_GUI.this);
                             if (r == JFileChooser.APPROVE_OPTION) {
                                 key = AES_KeyGenerator.loadKeyFromText(chooser.getSelectedFile().toPath());

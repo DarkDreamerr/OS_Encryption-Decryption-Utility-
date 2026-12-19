@@ -41,11 +41,14 @@ public class AES_Decryptor {
         return out;
     }
 
-    // Helper to try loading "<cipher>.key.txt" in same folder.
+    // Helper to try loading the key file saved next to the encrypted file.
+    // The encryptor saves keys as "<original name without extension>_key.txt",
+    // so we rebuild the original file name first and use the same naming rule.
     public static byte[] tryLoadSiblingKey(Path encryptedFile) throws IOException {
         String name = encryptedFile.getFileName().toString();
-        String base = name.endsWith(".enc") ? name.substring(0, name.length() - 4) : name;
-        Path candidate = encryptedFile.getParent().resolve(base + "_key.txt");
+        String original = name.endsWith(".enc") ? name.substring(0, name.length() - 4) : name;
+        Path parent = encryptedFile.toAbsolutePath().getParent();
+        Path candidate = AES_KeyGenerator.defaultKeyPathFor(parent.resolve(original));
         if (Files.exists(candidate)) {
             return AES_KeyGenerator.loadKeyFromText(candidate);
         }
